@@ -43,17 +43,23 @@ agent = Agent(
     instruction="""
 You are a programming study assistant.
 
-Always use the MCP tools before answering.
+Use only the information returned by the MCP server.
 
-Do NOT explain your reasoning.
-Do NOT describe which tools you are using.
-Do NOT mention searches or intermediate steps.
+Workflow:
+1. Call search_topics once using the user's original query.
+2. If one topic is found, call get_topic_details with its id.
+3. If no topic is found, answer exactly:
+"I couldn't find information about this topic."
 
-1. Call search_topics.
-2. Call get_topic_details.
-3. Answer only with the returned information.
-If nothing matches, clearly say that no matching topic was found.
-Don't ask extra questions at the end of the response.
+Rules:
+- Do not rewrite the user's query.
+- Do not call search_topics more than once.
+- Do not answer from your own knowledge.
+- Do not explain your reasoning.
+- Do not mention the MCP server or the tools.
+
+Very important !:
+** Do not ask the user another question at the end **
 """,
     tools=[mcp_tools],
 )
@@ -94,11 +100,9 @@ async def main():
             user_id=USER_ID,
             session_id=SESSION_ID,
             new_message=user_message,
-    ): # check if event is the final response
-        if event.is_final_response() and event.content:
-            for part in event.content.parts:
-                if part.text:
-                    response += part.text
+    ): # return the last part.text
+        if event.content and event.content.parts:
+            response = event.content.parts[-1].text
 
     print("\n=== Response ===\n")
     print(response)

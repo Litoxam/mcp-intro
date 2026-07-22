@@ -178,7 +178,7 @@ Start the MCP server.
 Then run:
 
 ```bash
-python client/agent.py
+python3 client/agent.py
 ```
 
 The agent connects to the MCP server and answers questions using its tools.

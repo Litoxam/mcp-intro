@@ -5,7 +5,7 @@ import json
 mcp = FastMCP("Programming Learning Server")
 
 @mcp.tool
-def search_topics(query: str) -> list[dict] | str:
+def search_topics(query: str) -> list[dict]:
     """Search programming topics by title.
        Returns matching topics
        or "No matching topic found" if there is no match.
@@ -28,12 +28,12 @@ def search_topics(query: str) -> list[dict] | str:
             })
 
     if not result:
-        return "Error: No matching topic found"
+        return []
 
     return result
 
 @mcp.tool
-def get_topic_details(topic_id: str) -> dict | str:
+def get_topic_details(topic_id: str) -> dict:
     """Return full information for a topic by id."""
     print(f"[TOOL] get_topic_details(topic_id='{topic_id}')")
 
@@ -47,7 +47,7 @@ def get_topic_details(topic_id: str) -> dict | str:
             return topic
 
 
-    return "Error: No topic found with the given id"
+    return {}
 
 @mcp.resource("topic://catalog")
 def get_topic_catalog() -> str:
