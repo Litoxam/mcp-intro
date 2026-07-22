@@ -18,7 +18,6 @@
     ],
     "practice_idea": "Return the correct status code for different API responses."
   },
-
   {
     "id": "sql-methods",
     "title": "SQL Methods",
@@ -37,61 +36,58 @@
     ],
     "practice_idea": "Create, update, and delete rows in a table."
   },
-
   {
-  "id": "git-basics",
-  "title": "Git Basics",
-  "summary": "Git is a version control system.",
-  "prerequisites": [
-    "Command Line"
-  ],
-  "key_concepts": [
-    "git add",
-    "git commit",
-    "git push",
-    "git pull"
-  ],
-  "common_mistakes": [
-    "Forgetting to commit before pushing"
-  ],
-  "practice_idea": "Create a repository and push a commit to GitHub."
-},
-
+    "id": "git-basics",
+    "title": "Git Basics",
+    "summary": "Git is a version control system.",
+    "prerequisites": [
+      "Command Line"
+    ],
+    "key_concepts": [
+      "git add",
+      "git commit",
+      "git push",
+      "git pull"
+    ],
+    "common_mistakes": [
+      "Forgetting to commit before pushing"
+    ],
+    "practice_idea": "Create a repository and push a commit to GitHub."
+  },
   {
-  "id": "html-basics",
-  "title": "HTML Basics",
-  "summary": "HTML is used to build web pages.",
-  "prerequisites": [
-    "None"
-  ],
-  "key_concepts": [
-    "Elements",
-    "Tags",
-    "Attributes",
-    "Forms"
-  ],
-  "common_mistakes": [
-    "Forgetting to close tags"
-  ],
-  "practice_idea": "Create a simple HTML page with a heading, a paragraph, and a link."
-},
-
-  {{
-  "id": "linux-commands",
-  "title": "Linux Commands",
-  "summary": "Linux commands are used to interact with the operating system.",
-  "prerequisites": [
-    "None"
-  ],
-  "key_concepts": [
-    "ls",
-    "cd",
-    "pwd",
-    "mkdir"
-  ],
-  "common_mistakes": [
-    "Using the wrong path"
-  ],
-  "practice_idea": "Create a directory and navigate through it using basic commands."
-}
+    "id": "html-basics",
+    "title": "HTML Basics",
+    "summary": "HTML is used to build web pages.",
+    "prerequisites": [
+      "None"
+    ],
+    "key_concepts": [
+      "Elements",
+      "Tags",
+      "Attributes",
+      "Forms"
+    ],
+    "common_mistakes": [
+      "Forgetting to close tags"
+    ],
+    "practice_idea": "Create a simple HTML page with a heading, a paragraph, and a link."
+  },
+  {
+    "id": "linux-commands",
+    "title": "Linux Commands",
+    "summary": "Linux commands are used to interact with the operating system.",
+    "prerequisites": [
+      "None"
+    ],
+    "key_concepts": [
+      "ls",
+      "cd",
+      "pwd",
+      "mkdir"
+    ],
+    "common_mistakes": [
+      "Using the wrong path"
+    ],
+    "practice_idea": "Create a directory and navigate through it using basic commands."
+  }
 ]
