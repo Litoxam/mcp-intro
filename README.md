@@ -1,14 +1,20 @@
-# MCP Architecture Summary
+# MCP Servers in Python
 
-## What is MCP?
+## Description
+
+This project demonstrates how to build an MCP (Model Context Protocol) server in Python using FastMCP.
+
+The server provides learning topics stored in a JSON file. An AI agent connects to the server through MCP, searches for topics, and retrieves detailed information to answer user questions.
+
+---
+
+## MCP Architecture Summary
+
+### What is MCP?
 
 The **Model Context Protocol (MCP)** is a standard way for an AI application to communicate with external services.
 
 Instead of accessing data directly, the AI asks an MCP server to perform actions or provide information.
-
----
-
-## MCP Components
 
 ### Host
 
@@ -18,8 +24,6 @@ It starts the agent, connects to one or more MCP servers, and sends the user's r
 
 **In this project:** `agent.py` is the Host.
 
----
-
 ### Client
 
 The **MCP Client** communicates with an MCP server.
@@ -28,49 +32,32 @@ It sends tool requests and receives the server responses.
 
 **In this project:** the MCP client is created inside `agent.py` to connect the agent to `learning_server.py`.
 
----
-
 ### Server
 
 The **MCP Server** exposes capabilities that an AI can use.
 
-It provides **tools** and **resources** to the client.
+It provides tools and resources.
 
 **In this project:** `learning_server.py` is the MCP Server.
 
----
-
 ### Tools
 
-Tools are functions the AI can execute.
+Tools are functions that the AI can execute.
 
-Examples:
-
-- Search data
-- Read a topic
-- Create a file
-- Call an API
-
-**In this project:** the server provides two tools:
+**In this project:**
 
 - `search_topics`
 - `get_topic_details`
-
----
 
 ### Resources
 
 Resources are data that the AI can read.
 
-**In this project:** the server exposes one resource:
+**In this project:**
 
 - `topics://catalog`
 
-This resource contains the list of available learning topics.
-
-## Request Flow
-
-A typical request follows these steps:
+### Request Flow
 
 ```text
 User
@@ -94,196 +81,149 @@ topics.json
 Response
 ```
 
-In this project, the server reads the data from `topics.json`. The AI never accesses the file directly. It always asks the MCP server to use one of its tools.
+The AI never reads the JSON file directly. It always asks the MCP server to execute one of its tools.
 
+### Simple Example
 
----
+1. The user asks for SQL.
+2. The agent calls `search_topics()`.
+3. The server searches `topics.json`.
+4. The agent calls `get_topic_details()`.
+5. The server returns the complete topic.
+6. The AI answers the user.
 
-## Simple Example
+### Why Use an MCP Server?
 
-1. The user asks:
+Using an MCP server separates the AI from the data source.
 
-```
-I want to learn SQL.
-```
+Today the server reads a JSON file. Later it could read a database or an API without changing the agent.
 
-2. The agent calls:
-
-```
-search_topics("SQL")
-```
-
-3. The server searches the JSON file.
-
-4. The server returns the matching topic.
-
-5. The agent calls:
-
-```
-get_topic_details(topic_id)
-```
-
-6. The server returns the complete topic.
-
-7. The AI answers the user.
-
----
-
-## Why Use an MCP Server?
-
-Using an MCP server keeps the AI independent from the data source.
-
-Today the server reads a JSON file.
-
-Later it could read:
-
-- a database
-- a REST API
-- another service
-
-without changing the agent.
-
----
-
-## Why Expose Only the Needed Capabilities?
+### Why Expose Only the Needed Capabilities?
 
 An MCP server should expose only the tools and resources that are necessary.
 
-This makes the application:
-
-- safer
-- easier to maintain
-- easier to understand
+This makes the application safer, simpler, and easier to maintain.
 
 ---
 
-# Running the MCP Server
+## Requirements
 
-Start the server with:
+- Python 3
+- FastMCP
+- Google ADK
+- Ollama
+- Node.js (for MCP Inspector)
+
+---
+
+## Setup
+
+Clone the repository.
+
+Install the Python dependencies.
+
+Start Ollama and make sure the required model is available.
+
+---
+
+## How to Run the Server
 
 ```bash
 python server/learning_server.py
 ```
 
-The server starts and waits for MCP client connections.
-
 ---
 
-# Testing the MCP Server
+## How to Test the Server
 
-The server was tested using two methods.
+### FastMCP Client
 
-## 1. FastMCP Client
-
-The server normally uses the **stdio** transport.
-
-For testing, it was temporarily started in **HTTP** mode.
-
-### Start the server
+Start the server in HTTP mode.
 
 ```bash
 fastmcp run server/learning_server.py:mcp --transport http --port 8000
 ```
 
-The server is available at:
+Then run the test client.
 
-```text
-http://localhost:8000/mcp
-```
+### MCP Inspector
 
-### Test client
-
-```python
-import asyncio
-from fastmcp import Client
-
-client = Client("http://localhost:8000/mcp")
-
-async def main():
-    async with client:
-        result = await client.call_tool(
-            "search_topics",
-            {"query": "SQL"}
-        )
-        print(result)
-
-asyncio.run(main())
-```
-
-### Sample Output
-
-```text
-CallToolResult(
-    data="SQL : ['SQL methods are used to manage and query data.']"
-)
-```
-
----
-
-## 2. MCP Inspector
-
-### Install
+Install MCP Inspector.
 
 ```bash
 npm install -g @modelcontextprotocol/inspector
 ```
 
-### Launch
+Launch it.
 
 ```bash
 npx @modelcontextprotocol/inspector python3 server/learning_server.py
 ```
 
-The following checks were completed:
+The following were verified:
 
 - Server starts correctly
 - Tools are listed
 - `search_topics` works
 - `get_topic_details` works
 - `topics://catalog` is available
-- Invalid requests return clear error messages
-
-### Sample Invalid Input
-
-```json
-{
-  "query": "decorators"
-}
-```
-
-### Output
-
-```text
-Error: No matching topic found
-```
+- Invalid inputs return clear error messages
 
 ---
 
-# Third-Party MCP Server Review
+## How to Run the Agent
 
-## Selected Server
+Start the MCP server.
+
+Then run:
+
+```bash
+python client/agent.py
+```
+
+The agent connects to the MCP server and answers questions using its tools.
+
+---
+
+## Available Tools
+
+### search_topics
+
+Searches learning topics using keywords.
+
+### get_topic_details
+
+Returns the complete information for a selected topic.
+
+---
+
+## Available Resources
+
+### topics://catalog
+
+Returns the list of available learning topics.
+
+---
+
+## Third-Party MCP Server Review
+
+### Selected Server
 
 GitHub MCP Server
 
-## What Does It Do?
+### What does it do?
 
 The GitHub MCP Server lets an AI work with GitHub.
 
 It can read repositories and manage issues, pull requests, commits, branches, and files.
 
----
-
-## Local or Remote?
+### Local or Remote?
 
 The server runs locally.
 
 It connects to GitHub through the GitHub API.
 
----
-
-## Tools and Resources
-
-The server can access:
+### Tools and Resources
 
 - Repositories
 - Issues
@@ -292,35 +232,63 @@ The server can access:
 - Branches
 - Files
 
----
-
-## Permissions
+### Permissions
 
 The server requires a GitHub Personal Access Token (PAT).
 
-The permissions depend on the scopes granted to the token.
-
----
-
-## One Risk
+### One Risk
 
 If the token has too many permissions, the AI could accidentally modify or delete GitHub resources.
 
----
+### One Safety Measure
 
-## One Safety Measure
-
-Create a token with only the permissions you need.
-
-Give access only to the repositories used by the project.
+Use a token with only the permissions you need and give access only to the required repositories.
 
 ---
 
-# Verification Checklist
+## Example Output
 
-- ✅ Server starts correctly
-- ✅ Tools are available
-- ✅ `search_topics` works
-- ✅ `get_topic_details` works
-- ✅ `topics://catalog` can be read
-- ✅ Invalid requests return clear error messages
+```
+You: Explain SQL
+
+Agent:
+
+SQL is a language used to manage and query relational databases...
+```
+
+---
+
+## Known Limitations
+
+- Learning topics are stored in a JSON file.
+- Search is based on simple keyword matching.
+- The server does not use a database.
+- The agent depends on a locally running Ollama model.
+
+---
+
+## Reflection
+
+### What problem does MCP solve?
+
+MCP provides a standard way for an AI to communicate with external services.
+
+### What is the difference between an MCP tool and an MCP resource?
+
+A tool performs an action. A resource provides data.
+
+### What does your MCP server expose?
+
+It exposes two tools (`search_topics` and `get_topic_details`) and one resource (`topics://catalog`).
+
+### How does your agent use the MCP server?
+
+The agent sends requests through the MCP client, receives the results, and uses them to answer the user.
+
+### What should you check before using a third-party MCP server?
+
+Check what it does, what tools it exposes, what permissions it requires, the risks, and how to use it safely.
+
+### What limitation did you observe in your implementation?
+
+The search function uses simple keyword matching, so it may miss some relevant topics if different words are used.
